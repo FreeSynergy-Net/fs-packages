@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.24
+
+- The two security fixes listed under 0.0.23 ship with this version: 0.0.23 was tagged but never released, because its release workflow still called the old repository address. No source change since 0.0.23; CI pins moved to fs-tool-release c71ee4f1.
+- Auf Deutsch: Die zwei unter 0.0.23 genannten Sicherheitsfixes werden mit dieser Fassung ausgeliefert: 0.0.23 wurde getaggt, aber nie veroeffentlicht, weil sein Release-Workflow noch die alte Repo-Adresse rief. Seit 0.0.23 keine Quelltext-Aenderung; CI-Pins auf fs-tool-release c71ee4f1.
+
 ## 0.0.23
 
 ### English

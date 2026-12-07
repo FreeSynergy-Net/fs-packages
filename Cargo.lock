@@ -1338,7 +1338,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages"
-version = "0.0.23"
+version = "0.0.24"
 dependencies = [
  "fs-packages-cli",
  "fs-packages-core",
@@ -1348,7 +1348,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-catalog"
-version = "0.0.23"
+version = "0.0.24"
 dependencies = [
  "fs-packages-core",
  "roxmltree",
@@ -1356,7 +1356,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-cli"
-version = "0.0.23"
+version = "0.0.24"
 dependencies = [
  "fs-lib-signature",
  "fs-lib-tuf",
@@ -1369,7 +1369,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-client"
-version = "0.0.23"
+version = "0.0.24"
 dependencies = [
  "fs-packages-sources",
  "tempfile",
@@ -1377,14 +1377,14 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-core"
-version = "0.0.23"
+version = "0.0.24"
 dependencies = [
  "fs-lib-signature",
 ]
 
 [[package]]
 name = "fs-packages-engine"
-version = "0.0.23"
+version = "0.0.24"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -1408,7 +1408,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-server"
-version = "0.0.23"
+version = "0.0.24"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -1427,7 +1427,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-sources"
-version = "0.0.23"
+version = "0.0.24"
 dependencies = [
  "fs-packages-core",
  "serde",
