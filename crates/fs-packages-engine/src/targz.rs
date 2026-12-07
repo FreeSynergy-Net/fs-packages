@@ -178,7 +178,8 @@ impl TarGz {
             self.stopped()?;
             let mut entry = entry?;
             count += 1;
-            total = total.saturating_add(entry.header().size()?);
+            // the size the reader really takes (a PAX record overrides the header field)
+            total = total.saturating_add(entry.size());
             if count > MAX_ENTRIES || total > MAX_UNPACKED {
                 return Err(io::Error::new(
                     io::ErrorKind::InvalidData,

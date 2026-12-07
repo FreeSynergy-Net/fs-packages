@@ -106,3 +106,28 @@ fn archive_made_with_tar_dot_is_accepted() {
     .unwrap();
     assert!(root.join("current/tasks/bin/x").exists());
 }
+
+#[test]
+fn a_pax_record_cannot_hide_the_size_from_the_limit() {
+    // 5 GiB claimed only in the PAX record, the header field says 0 and no data follows
+    let mut raw = Vec::new();
+    let enc = flate2::write::GzEncoder::new(&mut raw, flate2::Compression::fast());
+    let mut b = tar::Builder::new(enc);
+    let size = (5u64 << 30).to_string();
+    b.append_pax_extensions([("size", size.as_bytes())])
+        .unwrap();
+    let mut h = tar::Header::new_ustar();
+    h.set_size(0);
+    h.set_mode(0o644);
+    h.set_cksum();
+    b.append_data(&mut h, "big", std::io::empty()).unwrap();
+    b.into_inner().unwrap().finish().unwrap();
+
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path().join("root");
+    let e = TarGz::from_bytes(&root, raw)
+        .install(&verified("tasks", Version::new(1, 0, 0)))
+        .unwrap_err();
+    assert!(e.0.contains("larger than allowed"), "{}", e.0);
+    assert!(!root.join("packages/tasks/1.0.0").exists());
+}
