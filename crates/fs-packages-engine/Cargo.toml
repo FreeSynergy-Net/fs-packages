@@ -26,7 +26,7 @@ rustix = { version = "1", features = ["process"] }
 [dev-dependencies]
 tempfile = "3"
 tokio = { version = "1", features = ["rt", "macros", "sync"] }
-fs-packages-pgp = { path = "../fs-packages-pgp" }
+fs-lib-signature = { version = "0.1", registry = "freesynergy" }
 pgp = { version = "0.21", default-features = false }
 rand = "0.8"
 capnp-rpc = "0.27"

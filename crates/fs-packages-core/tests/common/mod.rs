@@ -20,9 +20,7 @@ pub fn good() -> SignatureOutcome {
 }
 
 pub fn verified(version: (u64, u64, u64)) -> VerifiedPackage {
-    SignaturePolicy::default()
-        .admit(pkg(version), good())
-        .unwrap()
+    VerifiedPackage::checked(&SignaturePolicy::default(), good(), pkg(version)).unwrap()
 }
 
 /// In-memory source list with the reference source built in.

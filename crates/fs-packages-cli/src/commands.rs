@@ -17,12 +17,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
+use fs_lib_signature::PgpVerifier;
 use fs_packages_catalog::{Catalog, parse_catalog};
 use fs_packages_core::{SignaturePolicy, SignatureVerifier, SourceRepository, Version};
 use fs_packages_engine::CatalogCache;
 use fs_packages_engine::net::HttpsFetch;
 use fs_packages_engine::service::{Fetch, FileFetch};
-use fs_packages_pgp::PgpVerifier;
 use fs_packages_sources::FileSources;
 
 pub(crate) struct AnyFetch;

@@ -21,11 +21,12 @@ pub use control::{CANCELLED, CancelToken, Progress};
 pub use details::{
     Description, Details, Feature, Origin, ReleaseNote, Screenshot, TrustLevel, WikiRef,
 };
+pub use fs_lib_signature::{
+    SignatureOutcome, SignaturePolicy, SignatureVerifier, TRUSTED_FINGERPRINT,
+};
 pub use names::display_name;
 pub use package::{Format, Kind, Package, PackageName, Pre, Stage, Version};
-pub use signature::{
-    SignatureOutcome, SignaturePolicy, SignatureVerifier, TRUSTED_FINGERPRINT, VerifiedPackage,
-};
+pub use signature::VerifiedPackage;
 pub use source::{REFERENCE_ID, REFERENCE_URL, Source, SourceError, SourceId, SourceRepository};
 pub use state::{Event, InstallState, TransitionError};
 pub use strategy::{InstallError, InstallStrategy};

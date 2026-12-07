@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use fs_packages_catalog::parse_catalog_in;
 use fs_packages_core::{SignaturePolicy, SignatureVerifier};
-use fs_packages_pgp::PgpVerifier;
+use fs_lib_signature::PgpVerifier;
 
 use crate::engine::EngineBackend;
 

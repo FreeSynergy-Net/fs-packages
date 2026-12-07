@@ -12,7 +12,7 @@ rust-version.workspace = true
 fs-packages-core = { path = "../fs-packages-core" }
 fs-packages-catalog = { path = "../fs-packages-catalog" }
 fs-packages-engine = { path = "../fs-packages-engine" }
-fs-packages-pgp = { path = "../fs-packages-pgp" }
+fs-lib-signature = { version = "0.1", registry = "freesynergy" }
 fs-packages-sources = { path = "../fs-packages-sources" }
 fs-lib-tuf = { version = "0.1", registry = "freesynergy" }
 

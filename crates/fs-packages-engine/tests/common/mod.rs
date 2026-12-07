@@ -29,14 +29,14 @@ pub fn verified(name: &str, v: Version) -> VerifiedPackage {
         format: Format::TarGz,
         source: SourceId(REFERENCE_ID.to_owned()),
     };
-    SignaturePolicy::default()
-        .admit(
-            p,
-            SignatureOutcome::Valid {
-                fingerprint: TRUSTED_FINGERPRINT.into(),
-            },
-        )
-        .unwrap()
+    VerifiedPackage::checked(
+        &SignaturePolicy::default(),
+        SignatureOutcome::Valid {
+            fingerprint: TRUSTED_FINGERPRINT.into(),
+        },
+        p,
+    )
+    .unwrap()
 }
 
 pub struct Idle;

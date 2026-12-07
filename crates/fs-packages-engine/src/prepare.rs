@@ -232,9 +232,7 @@ impl Installer<'_> {
             format: plan.format,
             source: SourceId("catalog".to_owned()),
         };
-        let verified = self
-            .policy
-            .admit(package, outcome)
+        let verified = VerifiedPackage::checked(&self.policy, outcome, package)
             .map_err(|_| InstallFailure::ReleaseSignature)?;
         Ok(Prepared {
             verified,

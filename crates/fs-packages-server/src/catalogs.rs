@@ -6,10 +6,10 @@
 
 use std::path::Path;
 
+use fs_lib_signature::PgpVerifier;
 use fs_packages_catalog::parse_catalog;
 use fs_packages_core::{SignaturePolicy, SignatureVerifier, Source};
 use fs_packages_engine::with_clone;
-use fs_packages_pgp::PgpVerifier;
 
 use crate::view::{Offers, PackageInfo, SkippedInfo};
 

@@ -1297,6 +1297,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-lib-signature"
+version = "0.1.0"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "c76bf3cee41a863ecfbbe6c721cfe303deb4511e767f7487ad923132395b61fa"
+dependencies = [
+ "pgp",
+]
+
+[[package]]
 name = "fs-lib-tuf"
 version = "0.1.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -1349,11 +1358,11 @@ dependencies = [
 name = "fs-packages-cli"
 version = "0.0.22"
 dependencies = [
+ "fs-lib-signature",
  "fs-lib-tuf",
  "fs-packages-catalog",
  "fs-packages-core",
  "fs-packages-engine",
- "fs-packages-pgp",
  "fs-packages-sources",
  "tempfile",
 ]
@@ -1369,6 +1378,9 @@ dependencies = [
 [[package]]
 name = "fs-packages-core"
 version = "0.0.22"
+dependencies = [
+ "fs-lib-signature",
+]
 
 [[package]]
 name = "fs-packages-engine"
@@ -1378,9 +1390,9 @@ dependencies = [
  "capnp-rpc",
  "flate2",
  "fs-interfaces",
+ "fs-lib-signature",
  "fs-packages-catalog",
  "fs-packages-core",
- "fs-packages-pgp",
  "fs-packages-sources",
  "fs-rpc",
  "gix",
@@ -1395,25 +1407,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-packages-pgp"
-version = "0.0.22"
-dependencies = [
- "fs-packages-core",
- "pgp",
- "rand 0.8.8",
-]
-
-[[package]]
 name = "fs-packages-server"
 version = "0.0.22"
 dependencies = [
  "capnp",
  "capnp-rpc",
  "fs-interfaces",
+ "fs-lib-signature",
  "fs-packages-catalog",
  "fs-packages-core",
  "fs-packages-engine",
- "fs-packages-pgp",
  "fs-packages-sources",
  "fs-person-service",
  "fs-rpc",

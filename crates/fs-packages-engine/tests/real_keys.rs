@@ -3,9 +3,9 @@ use std::collections::HashMap;
 use std::fmt::Write;
 use std::fs;
 
+use fs_lib_signature::PgpVerifier;
 use fs_packages_core::{Format, RunningCheck, SignaturePolicy, Version};
 use fs_packages_engine::service::{Fetch, InstallFailure, Installer};
-use fs_packages_pgp::PgpVerifier;
 use pgp::composed::{
     ArmorOptions, DetachedSignature, KeyType, SecretKeyParamsBuilder, SignedSecretKey,
 };

@@ -15,10 +15,10 @@ Ideas from the function analysis `temp/research/craft-launcher.md` are used as i
 |------|---------|-----|
 | `source` – the list of Git sources | Repository (`SourceRepository`) | Storage of the list is swappable; the rule "reference source can be disabled, never removed" sits behind the trait. |
 | `package` – name, kind, version, format | Value object / Newtype | Valid on construction, compared by value. |
-| `signature` – may this package be installed | Specification (`SignaturePolicy`) | A pure predicate over the verification outcome, combinable later (e.g. with a trust level). |
-| `signature` – checking bytes against a signature | Strategy (`SignatureVerifier`) | The OpenPGP implementation is swappable; tests use a fake. |
-| `signature` – `VerifiedPackage` | Capability object | Only the policy can hand it out; holding it is the right to install. An unsigned package cannot even be passed to an installer. |
-| `fs-packages-pgp` – rPGP behind `SignatureVerifier` | Adapter | Wraps the foreign `pgp` crate in our trait, so the core stays free of dependencies. rPGP (MIT OR Apache-2.0), not sequoia (LGPL). |
+| `signature` – may this package be installed | Specification (`SignaturePolicy`) | A pure predicate over the verification outcome, combinable later (e.g. with a trust level). From `fs-lib-signature`. |
+| `signature` – checking bytes against a signature | Strategy (`SignatureVerifier`) | The OpenPGP implementation is swappable; tests use a fake. From `fs-lib-signature`. |
+| `signature` – `VerifiedPackage` | Capability object | Only `VerifiedPackage::checked` (policy plus outcome) hands it out; holding it is the right to install. An unsigned package cannot even be passed to an installer. |
+| `fs-lib-signature` – rPGP behind `SignatureVerifier` | Adapter | Wraps the foreign `pgp` crate in our trait. rPGP (MIT OR Apache-2.0), not sequoia (LGPL). |
 | `fs-packages-sources` – TOML file | Repository (file-backed) | The file holds only the user's sources and a `disabled` list; the reference source is never an entry, so deleting it from the file cannot remove it. |
 | `words` – texts for people | none | Sentences as constants with named placeholders (coding rules 2a); no behaviour besides one pure fill function. |
 | `strategy` – how a package is installed | Strategy (`InstallStrategy`) | rpm via dnf, Flatpak, AppImage, tar.gz: one trait, one implementation per way. |
@@ -73,7 +73,7 @@ Risk marks (ADR 0021): `install`, `update`, `removeSource` are write operations 
 ## Probe against a real release (step 5, partly done 2026-11-08)
 Draft `v0.6.1-rc.2` of `fs-tasks` (made by `fs-release`, fetched with `gh release download`, because drafts are not
 public): the built-in `PgpVerifier` accepts `fs-tasks-server-0.6.1-rc.2-linux-x86_64.tar.gz` with its `.asc` as `Valid`
-for `16A4…4342`, and rejects it after one flipped byte (`crates/fs-packages-pgp/tests/real_release.rs`, runs when
+for `16A4…4342`, and rejects it after one flipped byte (`tests/real_release.rs` of `fs-lib-signature`, runs when
 `FS_PROBE_FILE`/`FS_PROBE_SIG` are set). **Done 2026-11-08:** the whole chain through a local `file://` Git catalog: `fs-packages install file:///tmp/probe/cat fs-tasks-server --trust-key testkey.pub.asc` cloned it with `gix`, verified the catalog (signed by a throw-away test key made with gpg), checked sha256 and the real release signature, installed `0.6.1-rc.2` and `fs-packages installed` lists it. Without `--trust-key` the same catalog is refused (`CatalogSignature`). `--trust-key <file>` trusts an extra public key for that one run only; the built-in key always stays trusted. The old note follows.
 
 Old note: installing it through a catalog. Blockers: (1) fixed 2026-11-08: `Version` now has a pre-release part; (2) a local
@@ -110,7 +110,7 @@ The release workflow signs with the **subkey** `372A…C097`, but the public key
 without that subkey, so our own verifier rejected the store's own release (`Invalid`) while `gpg` accepted it. Found by the
 real-file probe (`FS_PROBE_FILE`), not by the generated-key tests. Fixed in `0.1.0-rc.2` by embedding the current
 `fs-release/release-signing-key.asc`. rc.1 is public and cannot install anything signed by the subkey; use rc.2.
-When `fs-release` rotates the key or subkey, the file in `crates/fs-packages-pgp/keys/` must follow (a test against a
+When `fs-release` rotates the key or subkey, the file in `keys/` of `fs-lib-signature` must follow, with a new release of the library and a lift here (a test against a
 real signed release belongs in the release checklist).
 
 ## One binary (ADR 0063, 2026-11-08; replaces the two-binary naming of the same day)
@@ -361,10 +361,10 @@ refused, so metadata cannot be stripped).
 - Name of the program "Launcher" and crate names are provisional.
 
 ## State
-Core traits and value types; rPGP adapter (`fs-packages-pgp`, built-in release key and the revoked key as files, tested with
+Core traits and value types; rPGP adapter (now `fs-lib-signature`, built-in release key and the revoked key as files, tested with
 generated test keys); TOML source list (`fs-packages-sources`); `words.rs`. 27 tests; `fs-packages-catalog` reads AppStream (4 tests); `fs-packages-engine` has `TarGz` (install to a root dir, atomic symlink switch, old version kept, escaping archive entries refused) and `ProcRunningCheck` (5 tests). `service::Installer` runs the whole chain (catalog signature, release file, sha256, release signature, `run_update`) over a `Fetch` trait; 4 tests with a fake verifier, so far not run with real keys. `net`: `HttpsFetch` (https only, 512 MiB cap) and `clone_catalog` (`gix`, depth 1, tested against a local repo). `fs-packages-cli` (binary `fs-packages`: `available`, `install`, `installed`; `FS_PACKAGES_ROOT` overrides `~/.local/share/fs-packages`) is the thin test front end; subcommands `sources [add|enable|disable|remove]`, `available [source]`, `install <name> [source]`, `update <name> [source]` (only if newer), `installed`; tried by hand against the local catalog, no automated CLI test yet. Self-update (step 3, done): the store is a package like any other; the switch of `current/<name>` is a symlink swap, so the running old executable is never overwritten, and `ProcRunningCheck` ignores the calling process (tested with a real running program). The new version starts at the next launch. Still open in step 3 (rest): `gix` fetch, HTTPS download, rpm via dnf/pkexec, self-update (atomic swap of the own executable). Contract moved to `fs-interfaces` (`schema/store.capnp`, no tag yet, waits for a review by a second agent); the server `fs-packages-server` is not built. Not built (older list): `gix`, real
 installers, self-replacement of the executable, GUI/CLI, the capnp file, a `Command` trait (comes with remove),
-key expiry checks and subkey rules in `fs-packages-pgp` (provisional: a valid signature by the primary key or a public
+key expiry checks and subkey rules in `fs-lib-signature` (provisional: a valid signature by the primary key or a public
 subkey of a non-revoked trusted key counts), translation of `words.rs`, atomic write of the source file.
 
 ## Start page, job list, display names (Q3, 2026-11-10)

@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use fs_packages_core::{SignaturePolicy, SourceRepository, Version};
 use fs_packages_engine::ProcRunningCheck;
 use fs_packages_engine::service::Installer;
-use fs_packages_pgp::PgpVerifier;
+use fs_lib_signature::PgpVerifier;
 
 use crate::backend::{JobControl, JobError, JobKind, Phase, Prepared};
 use crate::engine::{AnyFetch, EngineBackend};
