@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages-sources"
 description = "File-backed list of launcher sources (TOML) behind SourceRepository"
 version.workspace = true

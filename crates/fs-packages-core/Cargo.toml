@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages-core"
 description = "FreeSynergy launcher core: traits and value types, no input or output"
 version.workspace = true

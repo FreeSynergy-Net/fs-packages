@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages-catalog"
 description = "FreeSynergy.Packages: reads an AppStream collection catalog into package offers"
 version.workspace = true

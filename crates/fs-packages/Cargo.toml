@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages"
 description = "FreeSynergy.Packages: install, update and extend FreeSynergy programs. Subcommands work like git; the window comes back as a Forms description."
 version.workspace = true

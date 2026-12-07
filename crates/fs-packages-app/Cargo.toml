@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages-app"
 description = "FreeSynergy.Packages, first window: sources, available and installed packages, progress of the running job; on fs-components"
 version.workspace = true

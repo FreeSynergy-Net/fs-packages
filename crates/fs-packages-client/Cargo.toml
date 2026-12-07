@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages-client"
 description = "What a FreeSynergy program asks the store: is there an update for me? Reads what the store's background check found; never downloads."
 version.workspace = true

@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages-cli"
 description = "FreeSynergy.Packages commands (install, update, sources ...) as a library; the binary is crate fs-packages"
 version.workspace = true

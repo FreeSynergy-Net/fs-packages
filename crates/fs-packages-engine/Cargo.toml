@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages-engine"
 description = "FreeSynergy.Packages engine: installs tar.gz packages without root, checks for running programs"
 version.workspace = true

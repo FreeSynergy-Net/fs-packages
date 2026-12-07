@@ -1,4 +1,5 @@
 [package]
+publish = false
 name = "fs-packages-server"
 description = "Cap'n Proto server of FreeSynergy.Packages: the contract store.capnp over a Unix socket, so programs ask the store whether an update exists for them"
 version.workspace = true
