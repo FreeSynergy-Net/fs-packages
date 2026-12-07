@@ -14,7 +14,7 @@ fs-packages-catalog = { path = "../fs-packages-catalog" }
 fs-packages-engine = { path = "../fs-packages-engine" }
 fs-packages-pgp = { path = "../fs-packages-pgp" }
 fs-packages-sources = { path = "../fs-packages-sources" }
-fs-packages-tuf = { path = "../fs-packages-tuf" }
+fs-lib-tuf = { version = "0.1", registry = "freesynergy" }
 
 [dev-dependencies]
 tempfile = "3"

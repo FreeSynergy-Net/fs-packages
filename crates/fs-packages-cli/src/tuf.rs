@@ -1,4 +1,4 @@
-//! Pattern: Adapter (`fs-packages-tuf` behind one check). TUF check of a fetched source (ADR 0062).
+//! Pattern: Adapter (`fs-lib-tuf` behind one check). TUF check of a fetched source (ADR 0062).
 
 use std::fs;
 use std::path::Path;
@@ -35,7 +35,7 @@ pub(crate) fn tuf_check(work: &Path, url: &str, catalog: &[u8]) -> Result<(), St
     if !meta.is_dir() {
         return Err(format!("{url}: no TUF metadata, but a TUF root is trusted"));
     }
-    let signed = fs_packages_tuf::read_target(&root, &meta, &targets, "catalog.xml")
+    let signed = fs_lib_tuf::read_target(&root, &meta, &targets, "catalog.xml")
         .map_err(|e| format!("{url}: TUF: {e:?}"))?;
     if signed == catalog {
         Ok(())

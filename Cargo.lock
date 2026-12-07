@@ -1297,6 +1297,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-lib-tuf"
+version = "0.1.0"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "95cb13033b7a8da2f624d04952b96dc3e9a0ba4ac37ff434dfe23f9a1c762ea8"
+dependencies = [
+ "tokio",
+ "tough",
+ "url",
+]
+
+[[package]]
 name = "fs-objects"
 version = "0.0.11"
 source = "git+https://github.com/FreeSynergy-Net/fs-objects?rev=e38093f1ec61b7c9faaa6f6046f65addb11dcf46#e38093f1ec61b7c9faaa6f6046f65addb11dcf46"
@@ -1338,12 +1349,12 @@ dependencies = [
 name = "fs-packages-cli"
 version = "0.0.22"
 dependencies = [
+ "fs-lib-tuf",
  "fs-packages-catalog",
  "fs-packages-core",
  "fs-packages-engine",
  "fs-packages-pgp",
  "fs-packages-sources",
- "fs-packages-tuf",
  "tempfile",
 ]
 
@@ -1419,29 +1430,6 @@ dependencies = [
  "serde",
  "tempfile",
  "toml",
-]
-
-[[package]]
-name = "fs-packages-tuf"
-version = "0.0.22"
-dependencies = [
- "tempfile",
- "tokio",
- "tough",
- "url",
-]
-
-[[package]]
-name = "fs-packages-tuf-publish"
-version = "0.0.22"
-dependencies = [
- "aws-lc-rs",
- "fs-packages-tuf",
- "jiff",
- "serde_json",
- "tempfile",
- "tokio",
- "tough",
 ]
 
 [[package]]

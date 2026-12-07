@@ -16,7 +16,6 @@ jobs:
     with:
       binaries: fs-packages
       cargo-package: fs-packages
-      ignore-binaries: "fs-packages-tuf-publish"   # the TUF publisher is for fs-catalog CI, not for people
       name: fs-packages
       kind: app
       app-id: net.freesynergy.Packages

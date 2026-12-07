@@ -287,7 +287,7 @@ until PackageKit comes with STW-3 (`FakeSystem` stands in for it in the tests). 
 no change feed yet, level 1 (no `write_by` log, so no `changes` and no `revert`). The command list is in `catalog/commands.json`.
 
 ## TUF client (2026-11-08, first slice)
-`fs-packages-tuf::read_target(root, metadata_dir, targets_dir, name)` reads a file through `tough` 0.24: signatures of the chain
+`fs_lib_tuf::read_target(root, metadata_dir, targets_dir, name)` (crate `fs-lib-tuf` from the registry `freesynergy`; the copy `fs-packages-tuf` that stood here is removed) reads a file through `tough` 0.24: signatures of the chain
 root -> timestamp -> snapshot -> targets, versions, expiry, and the target's length and hash are checked before a byte is returned
 (5 tests against the TUF reference-implementation repository: a listed file is read; an unlisted, a changed file, damaged metadata and an unrelated root
 are refused). In the store: when `FS_PACKAGES_TUF_ROOT=<root.json>` is set, a source must carry `tuf/metadata` and `tuf/targets` and its `catalog.xml`
@@ -304,11 +304,11 @@ callers yet (ADR 0054); the same question can later go through the contract. Dep
 `fs-packages-client = { git = "https://github.com/FreeSynergy/fs-packages", tag = "v0.0.N" }`.
 
 ## TUF publishing (2026-11-08)
-Crate `fs-packages-tuf-publish` (library plus binary `fs-packages-tuf-publish`, on `tough` 0.24's editor). Directory layout it works on:
+The publisher is the tool `fs-tool-tuf-publish` (own repo `FreeSynergy-Net/fs-tool-tuf-publish`, on `tough` 0.24's editor); the copy `fs-packages-tuf-publish` that stood here is removed: its key writer was the weaker one (the tool refuses to overwrite keys or `root.json` and sets file modes). Directory layout it works on:
 `catalog.xml`, `root.json` (trusted), `targets.pk8`, `snapshot.pk8`, `timestamp.pk8` (Ed25519, PKCS#8 DER); it writes `tuf/metadata/*.json` and
 `tuf/targets/catalog.xml` (consistent snapshots off). Expiries: targets 90 days, snapshot 7, timestamp 1 (`--targets-days`, `--snapshot-days`,
 `--timestamp-days`). Versions only go up: each run reads `tuf/metadata/{targets,snapshot,timestamp}.json` and writes version + 1. So every run
-re-signs all three roles, which is also the renewal. `fs-packages-tuf-publish generate <dir> [--root-keys 3 --threshold 2 --root-days 365]`
+re-signs all three roles, which is also the renewal. `fs-tool-tuf-publish generate <dir> [--root-keys 3 --threshold 2 --root-days 365]`
 makes `root-N.pk8`, the three role keys and a signed `root.json` (tests use the same function with throw-away keys in a temp dir; no key is ever committed).
 6 tests: publish then `read_target` reads `catalog.xml`; an expired timestamp, a changed catalog and a foreign root are refused; a republish bumps versions.
 
@@ -318,7 +318,7 @@ Who holds which key:
 - `targets.pk8`, `snapshot.pk8`, `timestamp.pk8`: CI secrets of `fs-catalog` (`TUF_TARGETS_KEY`, `TUF_SNAPSHOT_KEY`, `TUF_TIMESTAMP_KEY`, base64 of the file).
 - Re-signing: timestamp lives 1 day, so a daily scheduled run of `sign.yml` is needed (weekly is the limit for snapshot only). A mirror cannot keep an old state alive.
 
-What the user must do once: `fs-packages-tuf-publish generate /safe/place` on an offline machine; move `root-*.pk8` to offline storage; put the three
+What the user must do once: `fs-tool-tuf-publish generate /safe/place` on an offline machine; move `root-*.pk8` to offline storage; put the three
 role keys into the `fs-catalog` secrets and delete them locally; `gpg --detach-sign --armor root.json`; copy `root.json` (and `root.json.asc`) to
 `fs-catalog/tuf/root.json` and `root.json` to `crates/fs-packages-cli/keys/tuf-root.json` (this switches the check on, see below).
 
@@ -332,13 +332,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cargo install --git https://github.com/FreeSynergy/fs-packages --tag <tag> fs-packages-tuf-publish
+      - run: cargo install --git https://github.com/FreeSynergy-Net/fs-tool-tuf-publish --tag <tag> fs-tool-tuf-publish
       - run: |
           cp tuf/root.json root.json
           printf %s "${{ secrets.TUF_TARGETS_KEY }}"   | base64 -d > targets.pk8
           printf %s "${{ secrets.TUF_SNAPSHOT_KEY }}"  | base64 -d > snapshot.pk8
           printf %s "${{ secrets.TUF_TIMESTAMP_KEY }}" | base64 -d > timestamp.pk8
-          fs-packages-tuf-publish publish .
+          fs-tool-tuf-publish publish .
           rm -f targets.pk8 snapshot.pk8 timestamp.pk8 root.json
       - run: git add tuf && git commit -m "tuf: re-sign" && git push   # with the bot identity of sign.yml
 ```
