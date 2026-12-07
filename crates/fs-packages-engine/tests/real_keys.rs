@@ -10,7 +10,8 @@ use pgp::composed::{
     ArmorOptions, DetachedSignature, KeyType, SecretKeyParamsBuilder, SignedSecretKey,
 };
 use pgp::crypto::hash::HashAlgorithm;
-use pgp::types::{KeyDetails, KeyVersion, Password};
+use pgp::packet::{SignatureConfig, SignatureType, Subpacket, SubpacketData};
+use pgp::types::{Duration as PgpDuration, KeyDetails, KeyVersion, Password, Timestamp};
 use sha2::{Digest, Sha256};
 
 struct Map(HashMap<String, Vec<u8>>);
@@ -107,10 +108,10 @@ fn local_source_with_an_explicitly_trusted_test_key_installs_a_pre_release() {
     };
     let sig = sign(&k, catalog.as_bytes());
     // Without the explicit opt-in the test key is nobody.
-    assert_eq!(
+    assert!(matches!(
         make(SignaturePolicy::default()).install(catalog.as_bytes(), &sig, "tasks", None),
-        Err(InstallFailure::CatalogSignature)
-    );
+        Err(InstallFailure::CatalogSignature(_))
+    ));
     assert!(!tmp.path().join("root").exists());
     let v = make(SignaturePolicy::default().also_trusting(&fp(&k)))
         .install(catalog.as_bytes(), &sig, "tasks", None)
@@ -120,4 +121,63 @@ fn local_source_with_an_explicitly_trusted_test_key_installs_a_pre_release() {
         fs::read_to_string(tmp.path().join("root/current/tasks/bin/prog")).unwrap(),
         "hi"
     );
+}
+
+/// A signature with its own expiry already passed: refused before anything is written, and the message says why.
+#[test]
+fn an_expired_signature_is_refused_with_the_reason() {
+    let k = key();
+    let now = u32::try_from(
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs(),
+    )
+    .unwrap();
+    let catalog = b"<components version=\"1.0\"></components>";
+    let mut config = SignatureConfig::v6(
+        rand::thread_rng(),
+        SignatureType::Binary,
+        k.primary_key.algorithm(),
+        HashAlgorithm::Sha512,
+    )
+    .unwrap();
+    config.hashed_subpackets = [
+        SubpacketData::SignatureCreationTime(Timestamp::from_secs(now)),
+        SubpacketData::SignatureExpirationTime(PgpDuration::from_secs(1)),
+        SubpacketData::IssuerFingerprint(k.fingerprint()),
+    ]
+    .into_iter()
+    .map(|d| Subpacket::regular(d).unwrap())
+    .collect();
+    let sig = DetachedSignature::new(
+        config
+            .sign(&k.primary_key, &Password::empty(), &catalog[..])
+            .unwrap(),
+    )
+    .to_armored_bytes(ArmorOptions::default())
+    .unwrap();
+    std::thread::sleep(std::time::Duration::from_secs(3));
+    let public = k
+        .to_public_key()
+        .to_armored_string(ArmorOptions::default())
+        .unwrap();
+    let verifier = PgpVerifier::from_armored(&[&public]).unwrap();
+    let tmp = tempfile::tempdir().unwrap();
+    let fetch = Map(HashMap::new());
+    let failure = Installer {
+        root: tmp.path().join("root"),
+        verifier: &verifier,
+        fetch: &fetch,
+        running: &Idle,
+        prefer: Format::TarGz,
+        policy: SignaturePolicy::default().also_trusting(&fp(&k)),
+    }
+    .install(catalog, &sig, "tasks", None)
+    .unwrap_err();
+    assert!(
+        failure.to_string().contains("SignatureExpired"),
+        "{failure}"
+    );
+    assert!(!tmp.path().join("root").exists());
 }

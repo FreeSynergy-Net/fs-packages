@@ -1298,9 +1298,8 @@ dependencies = [
 
 [[package]]
 name = "fs-lib-signature"
-version = "0.1.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "c76bf3cee41a863ecfbbe6c721cfe303deb4511e767f7487ad923132395b61fa"
+version = "0.2.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-lib-signature?rev=ed48eb3a877cbc95f5c4ec2e33b3f1af5f84a988#ed48eb3a877cbc95f5c4ec2e33b3f1af5f84a988"
 dependencies = [
  "pgp",
 ]
@@ -1338,7 +1337,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages"
-version = "0.0.22"
+version = "0.0.23"
 dependencies = [
  "fs-packages-cli",
  "fs-packages-core",
@@ -1348,7 +1347,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-catalog"
-version = "0.0.22"
+version = "0.0.23"
 dependencies = [
  "fs-packages-core",
  "roxmltree",
@@ -1356,7 +1355,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-cli"
-version = "0.0.22"
+version = "0.0.23"
 dependencies = [
  "fs-lib-signature",
  "fs-lib-tuf",
@@ -1369,7 +1368,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-client"
-version = "0.0.22"
+version = "0.0.23"
 dependencies = [
  "fs-packages-sources",
  "tempfile",
@@ -1377,14 +1376,14 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-core"
-version = "0.0.22"
+version = "0.0.23"
 dependencies = [
  "fs-lib-signature",
 ]
 
 [[package]]
 name = "fs-packages-engine"
-version = "0.0.22"
+version = "0.0.23"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -1408,7 +1407,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-server"
-version = "0.0.22"
+version = "0.0.23"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -1427,7 +1426,7 @@ dependencies = [
 
 [[package]]
 name = "fs-packages-sources"
-version = "0.0.22"
+version = "0.0.23"
 dependencies = [
  "fs-packages-core",
  "serde",

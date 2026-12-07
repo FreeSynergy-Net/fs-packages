@@ -29,12 +29,12 @@ pub(crate) fn job_error(failure: InstallFailure) -> JobError {
         InstallFailure::NotInstallable(reason) => {
             JobError::Other(format!("this store version does not install it: {reason}"))
         }
-        InstallFailure::CatalogSignature => JobError::CatalogSignature,
+        InstallFailure::CatalogSignature(_) => JobError::CatalogSignature,
         InstallFailure::NotOffered => JobError::NotOffered,
         InstallFailure::Downgrade => JobError::Downgrade,
         InstallFailure::Unsupported(format) => JobError::Unsupported(format!("{format:?}")),
         InstallFailure::Checksum => JobError::Checksum,
-        InstallFailure::ReleaseSignature => JobError::ReleaseSignature,
+        InstallFailure::ReleaseSignature(_) => JobError::ReleaseSignature,
         InstallFailure::Cancelled => JobError::Cancelled,
         InstallFailure::Locked => JobError::Other(
             "another store process is installing it right now; try again when it is done"

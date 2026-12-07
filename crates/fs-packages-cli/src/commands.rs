@@ -130,9 +130,10 @@ fn read_clone(
     let catalog = fs::read(work.join("catalog.xml")).map_err(|e| format!("{url}: {e}"))?;
     let sig = fs::read(work.join("catalog.xml.asc")).map_err(|e| format!("{url}: {e}"))?;
     // Nothing of an unsigned or wrongly signed catalog is shown or believed.
-    if !policy.is_satisfied_by(&verifier.verify(&catalog, Some(&sig))) {
+    let outcome = verifier.verify(&catalog, Some(&sig));
+    if !policy.is_satisfied_by(&outcome) {
         return Err(format!(
-            "{url}: the catalog signature is not valid for a trusted key"
+            "{url}: the catalog signature is not valid for a trusted key ({outcome:?})"
         ));
     }
     crate::tuf::tuf_check(work, url, &catalog)?;

@@ -7,4 +7,5 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-fs-lib-signature = { version = "0.1", registry = "freesynergy" }
+# 0.2.0 (security): git pin of tag v0.2.0 until the registry index has it.
+fs-lib-signature = { git = "https://github.com/FreeSynergy-Net/fs-lib-signature", rev = "ed48eb3a877cbc95f5c4ec2e33b3f1af5f84a988" }

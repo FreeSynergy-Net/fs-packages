@@ -94,11 +94,10 @@ impl Installer<'_> {
         name: &str,
         previous: Option<Version>,
     ) -> Result<Plan, InstallFailure> {
-        if !self
-            .policy
-            .is_satisfied_by(&self.verifier.verify(catalog, Some(catalog_sig)))
-        {
-            return Err(InstallFailure::CatalogSignature);
+        let outcome = self.verifier.verify(catalog, Some(catalog_sig));
+        if !self.policy.is_satisfied_by(&outcome) {
+            // Whatever is not a valid signature of a trusted key, new kinds included, is refused; the text says which.
+            return Err(InstallFailure::CatalogSignature(format!("{outcome:?}")));
         }
         let text =
             std::str::from_utf8(catalog).map_err(|e| InstallFailure::Catalog(e.to_string()))?;
@@ -217,7 +216,7 @@ impl Installer<'_> {
             outcome = self.verifier.verify(&file, Some(&sig));
             timing("signature", location, t);
             if !self.policy.is_satisfied_by(&outcome) {
-                return Err(InstallFailure::ReleaseSignature);
+                return Err(InstallFailure::ReleaseSignature(format!("{outcome:?}")));
             }
             files.push(file);
         }
@@ -233,7 +232,7 @@ impl Installer<'_> {
             source: SourceId("catalog".to_owned()),
         };
         let verified = VerifiedPackage::checked(&self.policy, outcome, package)
-            .map_err(|_| InstallFailure::ReleaseSignature)?;
+            .map_err(|o| InstallFailure::ReleaseSignature(format!("{o:?}")))?;
         Ok(Prepared {
             verified,
             previous: plan.previous,

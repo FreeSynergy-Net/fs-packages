@@ -56,7 +56,7 @@ pub enum InstallFailure {
     /// Fetching failed.
     Fetch(String),
     /// The catalog signature is not valid for the trusted key: nothing in the catalog is believed.
-    CatalogSignature,
+    CatalogSignature(String),
     /// The catalog text is unusable.
     Catalog(String),
     /// The catalog offers an older version than the installed one (replayed catalog).
@@ -70,7 +70,7 @@ pub enum InstallFailure {
     /// Checksum differs from the catalog.
     Checksum,
     /// Signature of the release file is not valid for the trusted key.
-    ReleaseSignature,
+    ReleaseSignature(String),
     /// The update step failed or was rolled back.
     Update(UpdateError),
     /// The person cancelled at a point where nothing was left half done: nothing on disk changed, or what was begun is gone again.
@@ -174,9 +174,10 @@ impl std::fmt::Display for InstallFailure {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Fetch(what) => write!(f, "could not download: {what}"),
-            Self::CatalogSignature => {
-                f.write_str("the catalog is not signed by a trusted key; nothing in it is believed")
-            }
+            Self::CatalogSignature(why) => write!(
+                f,
+                "the catalog is not signed by a trusted key; nothing in it is believed ({why})"
+            ),
             Self::Catalog(what) => write!(f, "the catalog is not usable: {what}"),
             Self::Downgrade => {
                 f.write_str("the catalog offers an older version than the installed one (refused)")
@@ -192,8 +193,8 @@ impl std::fmt::Display for InstallFailure {
             Self::Checksum => {
                 f.write_str("the downloaded file does not match the checksum in the catalog")
             }
-            Self::ReleaseSignature => {
-                f.write_str("the downloaded file is not signed by a trusted key")
+            Self::ReleaseSignature(why) => {
+                write!(f, "the downloaded file is not signed by a trusted key ({why})")
             }
             Self::Cancelled => f.write_str("cancelled; nothing was changed"),
             Self::Locked => f.write_str("another store process is installing it right now; nothing was changed"),

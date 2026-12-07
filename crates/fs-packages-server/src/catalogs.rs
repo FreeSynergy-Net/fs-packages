@@ -88,9 +88,10 @@ fn fetch(
 ) -> Result<String, String> {
     let catalog = std::fs::read(work.join("catalog.xml")).map_err(|e| format!("{url}: {e}"))?;
     let sig = std::fs::read(work.join("catalog.xml.asc")).map_err(|e| format!("{url}: {e}"))?;
-    if !policy.is_satisfied_by(&verifier.verify(&catalog, Some(&sig))) {
+    let outcome = verifier.verify(&catalog, Some(&sig));
+    if !policy.is_satisfied_by(&outcome) {
         return Err(format!(
-            "{url}: the catalog signature is not valid for a trusted key"
+            "{url}: the catalog signature is not valid for a trusted key ({outcome:?})"
         ));
     }
     Ok(String::from_utf8_lossy(&catalog).into_owned())

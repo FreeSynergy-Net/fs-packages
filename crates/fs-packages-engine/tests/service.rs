@@ -95,14 +95,14 @@ fn good_chain_installs() {
 #[test]
 fn unsigned_catalog_is_not_believed() {
     let (r, tmp) = run(b"bad", b"good", None);
-    assert_eq!(r, Err(InstallFailure::CatalogSignature));
+    assert!(matches!(r, Err(InstallFailure::CatalogSignature(_))));
     assert!(!tmp.path().join("root").exists());
 }
 
 #[test]
 fn bad_release_signature_installs_nothing() {
     let (r, tmp) = run(b"good", b"bad", None);
-    assert_eq!(r, Err(InstallFailure::ReleaseSignature));
+    assert!(matches!(r, Err(InstallFailure::ReleaseSignature(_))));
     assert!(!tmp.path().join("root").exists());
 }
 

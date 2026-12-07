@@ -1,7 +1,7 @@
 //! Tests of the signature gate: no valid signature from the trusted key, no `VerifiedPackage`.
 mod common;
 use common::*;
-use fs_lib_signature::PgpVerifier;
+use fs_lib_signature::{PgpVerifier, Refusal};
 use fs_packages_core::*;
 
 #[test]
@@ -11,7 +11,17 @@ fn only_valid_signature_of_trusted_key_admits() {
     for bad in [
         SignatureOutcome::Invalid,
         SignatureOutcome::Missing,
-        SignatureOutcome::UnknownKey,
+        SignatureOutcome::UnknownKey {
+            issuer: "DEADBEEF".into(),
+        },
+        SignatureOutcome::Refused {
+            fingerprint: Some(TRUSTED_FINGERPRINT.into()),
+            reason: Refusal::Revoked,
+        },
+        SignatureOutcome::Refused {
+            fingerprint: Some(TRUSTED_FINGERPRINT.into()),
+            reason: Refusal::KeyExpired,
+        },
         SignatureOutcome::Valid {
             fingerprint: "DEADBEEF".into(),
         },
