@@ -1,38 +1,21 @@
 //! Pattern: Repository over the list of Git sources.
 //! The reference source can be disabled but never removed.
 
-/// Id of a source.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct SourceId(pub String);
-
-/// A Git source of packages.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Source {
-    /// Id.
-    pub id: SourceId,
-    /// Git URL.
-    pub url: String,
-    /// Whether packages from here are offered.
-    pub enabled: bool,
-    /// True for the built-in FreeSynergy source.
-    pub reference: bool,
-}
+use fs_kernel_catalogs::{Source, SourceId};
 
 /// Id of the built-in reference source.
 pub const REFERENCE_ID: &str = "freesynergy";
 /// Git URL of the built-in reference source (provisional).
 pub const REFERENCE_URL: &str = "https://github.com/FreeSynergy/Catalog";
 
-impl Source {
-    /// The built-in reference source, enabled.
-    #[must_use]
-    pub fn reference() -> Self {
-        Self {
-            id: SourceId(REFERENCE_ID.to_owned()),
-            url: REFERENCE_URL.to_owned(),
-            enabled: true,
-            reference: true,
-        }
+/// The built-in reference source, enabled.
+#[must_use]
+pub fn reference_source() -> Source {
+    Source {
+        id: SourceId(REFERENCE_ID.to_owned()),
+        url: REFERENCE_URL.to_owned(),
+        enabled: true,
+        reference: true,
     }
 }
 

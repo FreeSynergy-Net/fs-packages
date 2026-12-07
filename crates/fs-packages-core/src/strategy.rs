@@ -1,7 +1,8 @@
 //! Pattern: Strategy (one implementation per way of installing).
 
-use crate::package::{Format, Version};
+use crate::package::Format;
 use crate::signature::VerifiedPackage;
+use fs_kernel_catalogs::software::Version;
 
 /// Why an installer failed.
 #[derive(Debug, Clone, PartialEq, Eq)]

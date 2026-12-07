@@ -2,7 +2,9 @@
 
 use std::path::{Path, PathBuf};
 
-use fs_packages_core::{REFERENCE_ID, Source, SourceError, SourceId, SourceRepository};
+use fs_packages_core::{
+    REFERENCE_ID, Source, SourceError, SourceId, SourceRepository, reference_source,
+};
 use serde::{Deserialize, Serialize};
 
 /// Why loading or saving failed.
@@ -49,7 +51,7 @@ impl FileSources {
             Err(e) => return Err(StoreError::Io(e)),
         };
         let off = |id: &str| doc.disabled.iter().any(|d| d == id);
-        let mut reference = Source::reference();
+        let mut reference = reference_source();
         reference.enabled = !off(REFERENCE_ID);
         let mut sources = vec![reference];
         for e in doc.source.iter().filter(|e| e.id != REFERENCE_ID) {

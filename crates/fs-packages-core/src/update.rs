@@ -2,10 +2,10 @@
 //! The undo is `InstallStrategy::restore`; there is no `Command` trait yet.
 //! A running program is never replaced; a failed update is undone.
 
-use crate::package::Version;
 use crate::signature::VerifiedPackage;
 use crate::state::{Event, InstallState};
 use crate::strategy::{InstallError, InstallStrategy};
+use fs_kernel_catalogs::software::Version;
 
 /// Asks the system whether a program is running.
 pub trait RunningCheck: Sync {

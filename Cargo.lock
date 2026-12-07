@@ -1297,6 +1297,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-catalogs"
+version = "0.5.4"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-kernel-signing",
+]
+
+[[package]]
+name = "fs-kernel-registry"
+version = "0.5.4"
+
+[[package]]
+name = "fs-kernel-signing"
+version = "0.5.4"
+dependencies = [
+ "fs-kernel-registry",
+]
+
+[[package]]
 name = "fs-lib-signature"
 version = "0.1.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -1379,6 +1398,7 @@ dependencies = [
 name = "fs-packages-core"
 version = "0.0.22"
 dependencies = [
+ "fs-kernel-catalogs",
  "fs-lib-signature",
 ]
 

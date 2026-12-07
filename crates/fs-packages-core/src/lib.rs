@@ -21,13 +21,15 @@ pub use control::{CANCELLED, CancelToken, Progress};
 pub use details::{
     Description, Details, Feature, Origin, ReleaseNote, Screenshot, TrustLevel, WikiRef,
 };
+pub use fs_kernel_catalogs::software::{PackageName, Pre, Stage, Version};
+pub use fs_kernel_catalogs::{Source, SourceId};
 pub use fs_lib_signature::{
     SignatureOutcome, SignaturePolicy, SignatureVerifier, TRUSTED_FINGERPRINT,
 };
 pub use names::display_name;
-pub use package::{Format, Kind, Package, PackageName, Pre, Stage, Version};
+pub use package::{Format, Kind, Package};
 pub use signature::VerifiedPackage;
-pub use source::{REFERENCE_ID, REFERENCE_URL, Source, SourceError, SourceId, SourceRepository};
+pub use source::{REFERENCE_ID, REFERENCE_URL, SourceError, SourceRepository, reference_source};
 pub use state::{Event, InstallState, TransitionError};
 pub use strategy::{InstallError, InstallStrategy};
 pub use update::{RunningCheck, Update, UpdateError, run_update};
