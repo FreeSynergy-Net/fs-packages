@@ -26,8 +26,8 @@ rustix = { version = "1", features = ["process"] }
 [dev-dependencies]
 tempfile = "3"
 tokio = { version = "1", features = ["rt", "macros", "sync"] }
-# 0.2.0 (security): git pin of tag v0.2.0 until the registry index has it.
-fs-lib-signature = { git = "https://github.com/FreeSynergy-Net/fs-lib-signature", rev = "ed48eb3a877cbc95f5c4ec2e33b3f1af5f84a988" }
+# 0.2.0 (security): from the registry `freesynergy`.
+fs-lib-signature = { version = "0.2.0", registry = "freesynergy" }
 pgp = { version = "0.21", default-features = false }
 rand = "0.8"
 capnp-rpc = "0.27"
