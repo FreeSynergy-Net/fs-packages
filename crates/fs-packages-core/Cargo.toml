@@ -7,6 +7,6 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-# Local path while the contract is not on main (rule 4b); becomes a git pin on main before landing.
-fs-kernel-catalogs = { path = "../../../wt-i1/crates/fs-kernel-catalogs" }
+# The contract, pinned to main of fs-kernel-interfaces.
+fs-kernel-catalogs = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "900b8ba4aa71c0f8132caa6a8d5d04f5c478bc3c" }
 fs-lib-signature = { version = "0.1", registry = "freesynergy" }
