@@ -2,6 +2,7 @@ name: release
 on:
   push: { tags: ["v*"] }
 permissions:
+  actions: read
   contents: write
   id-token: write
   attestations: write
@@ -12,7 +13,7 @@ concurrency:
 
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@c71ee4f10ae54d50c67245da5c4a2f2e256ff5de
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@d4eb70c626d126e06057d2fd66dd697a3b1e840e
     with:
       binaries: fs-packages
       cargo-package: fs-packages
