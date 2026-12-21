@@ -3,3 +3,68 @@
 These are the open items for this repo.
 
 - [ ] 14.12. `crates/fs-packages-server`: git dependency on `fs-kernel-types` with an old rev and `version = "0.1.11"`. after fs-kernel-types/objects are landed under their new names, move this git dependency's `rev` to the landed head or a registry pin.
+- [ ] 21.12. Board package state at 07.12. · Package commit 3c217c60 lands when CI is green; module code 8e685a06 on main; review yes (07.12.); open: the rename component to kanban, contract 0.5.4 in the registry, fs-rank line, signing environment (started)
+- [ ] 21.12. Board package: full test of the rights module before tag v0.1.0 · B-9 (section 4 hard limit 2): full test for the rights module; board-6 reviews are in place
+- [ ] 21.12. Catalog and packages serve name, summary and description as text objects · taken from AppStream xml:lang; needs fs-types 0.1.7 (indexed) and the TX-4 and TX-5 text items; the German and English installer picture depends on it
+- [ ] 21.12. Catalog data fixes for the seven double-release entries · the name-simple variant becomes its own offer with no doubled target; the text package name equals the rpm name; new signed catalog serial
+- [ ] 21.12. Catalog hold for the packages entry · the catalog item for the packages program is on hold, waiting for a decision; listed in the packages checklist (decision needed)
+- [ ] 21.12. Catalog package records touch installing, so they are security scope · mark the repository handler's package records with the trust floor as security scope; full test before first release
+- [ ] 21.12. Catalog source record and source repository live in the store, not in the catalog module · the plan's home for the repository handler moves to the store file that holds them
+- [ ] 21.12. Check the polkit subject and authentication agent · Check the polkit subject and the auth agent when the store is started by the starter, before stage 4a
+- [ ] 21.12. Crypto crates need a C toolchain for iOS · aws-lc-rs and ring in the package lock; iOS build not checked
+- [ ] 21.12. Discover reference pictures list for installer · A list of 34 reference pictures (12 short list) from the reference installer, kept local only, with a privacy note because pictures show system content; GNOME Software and the Windows references are missing.
+- [ ] 21.12. Double fs-types in the dependency graph (0.0.7 from old pins, 0.1.2 from the contract); it goes away when fs-packages switches to the modules (report BERICHT-pins)
+- [ ] 21.12. F-Droid index format not verified · The F-Droid index version 1 versus 2 and its signing are not found in official pages (both 404); read the server tool source next
+- [ ] 21.12. Git dependency on old types revision · The packages server crate uses a git dependency on the types library at an old revision and version 0.1.11; move it to the landed revision or a registry pin once the renamed objects land
+- [ ] 21.12. Install with requirements, steps S1 to S4 · Catalog data, offer requires lines, one transaction for packages, release and real run; first real run is the people program (started)
+- [ ] 21.12. Installed old package does not update to the new program · the packages code has no alias or obsoletes; decide a card or reinstall
+- [ ] 21.12. Installed packages accept purpose signatures · Check once with the served installer file that installed packages 0.1.2 and 0.2.0 accept signatures with the purpose
+- [ ] 21.12. Installer asks "load format?" when a format package is needed · The installer asks whether to load a format package on demand
+- [ ] 21.12. Installer cards PS-1 to PS-6 (package list and catalog follow-ups) · open: card list, no evidence of closure
+- [ ] 21.12. Installer carry items · install-flow slice 2 waits for the contract delta os-docs-2; TX-4 and TX-7 before transactions; O1 before the first openpgp tag; N1 to N3 floors and the old serials file import before the fs-packages switch
+- [ ] 21.12. Installer command set · no question before package.uninstall and source.remove (all other modules ask before delete); no read or search command in the command set (search the catalog)
+- [ ] 21.12. Installer image writes through the socket · The install image writes through the socket, with the five negative cases
+- [ ] 21.12. Installer module needs a command catalog file for its fill · card
+- [ ] 21.12. Installer offer end · the catalog offers, one-process bundle that really installs from the offer, and separate services (CO-6, CO-7)
+- [ ] 21.12. Installer's own signature check still on git pin, not switched to 0.2.0 · switching the installer to the signature library 0.2.0 is not part of that order
+- [ ] 21.12. Inventory of 34 non-main branches of fs-packages · Nothing deleted: 10 go to main, 6 are GUI only and move to forms, 13 are copied out (vorab-3, vorab-4, vorab-auflagen, vorabversion, icon-cache, windows-ci-2, windows-ci-3, l1-manifest-je-version, win-port, packaging-icon), 5 are outdated with reason; card only, no build
+- [ ] 21.12. Legacy packages program replaced by installer · The old packages program is replaced later by the installer; the new package removes the old one
+- [ ] 21.12. Move package name types into the catalog contract · pure move of the name, version, pre-release, stage and source types from the program core into the catalog crate (work package K-1)
+- [ ] 21.12. Move package readers to offer artifacts · the readers for rpm, deb and exe move from the program to the offer artifacts; the format chains in 12 files go (work package K-7)
+- [ ] 21.12. New installer has fewer features than the old package program (bug) · The new installer lacks features of the old one; find out which and why; it must show all packages, not only ours, and where possible Windows, macOS, Android and iOS
+- [ ] 21.12. Old installer code removed only after the new packages take over (switch last, delete last) · open: planned, not yet done
+- [ ] 21.12. Old packages up to 0.0.22 point at FreeSynergy/Catalog (only through a GitHub redirect); this ends with the first release of the new modules
+- [ ] 21.12. Old source list with another scheme refused at the switch · the program must show that error to the person
+- [ ] 21.12. Package install never tried end to end · Risk: the install was only tried by a human with a system dialog; not run through the window
+- [ ] 21.12. Package kind module and PackageKit backend · Package kind module and the PackageKit second backend are open; the PackageKit backend is a later card
+- [ ] 21.12. Package kinds and rpm rules from review INST-8 · Review items for the packages program: the rpm main file is offered only on rpm systems (the debian side fails at dnf); the new format needs a module and data kind in the reader and schema, then the tasks program with the planning entry and requires on package names; a open-without-program path (launch from the desktop file or the catalog); the old tar.gz package must be removed when switching to rpm; and proof that dnf resolves the requires from the channel.
+- [ ] 21.12. Packages 0.3.0 gate · Gate for packages 0.3.0: steps one to eleven of the read link released with a green two-process test
+- [ ] 21.12. Packages keep only an overview · fs-packages gives its logic to modules until only an overview remains; the name fs-packages is already taken
+- [ ] 21.12. Packages licence gate "bans" is red since before PK-1b (wildcard path dependencies in publishable crates); licences and sources are ok, but the CI does not run this gate
+- [ ] 21.12. Packages program heading (the channel and package work below it) · Heading line; see the Repository and package cards for detail
+- [ ] 21.12. Packages README and window text must say that the TUF signature check is inactive in the shipped program (no root key built in); the branch changelog already says it
+- [ ] 21.12. Packages refuses programs whose module is missing on a fresh machine · Packages refuses to install fs-groups, fs-calendars, fs-tasks, fs-settings because their module is missing and the catalog has no requires lines; fs-files and fs-data follow the same pattern
+- [ ] 21.12. Packages: PackageKit instead of pkexec, dismantle the home-folder store (nothing deleted without go) · Same as STW-3 (port SystemPackages), decision file woche-11-23/packages/ENTSCHEID-store-schreiben.md
+- [ ] 21.12. Pin of git library gix-based crate behind packages engine · The git library pin in the packages engine is 0.73 while the current stable is 0.91.0 (minimum toolchain 1.95)
+- [ ] 21.12. Program deletes its readers last · the program switches to the modules and deletes its own readers at the very end; the signature fix S13 comes first
+- [ ] 21.12. Program frontend only recommended, not installed · The frontend is only a weak dependency in the package and the installer runs without weak dependencies, so the window does not come along
+- [ ] 21.12. Refusal text for old signatures · The check sends the wrong purpose into a generic failure without words; a text object in English and German should say a newer release is needed
+- [ ] 21.12. registry.rs of fs-packages holds TOML · Open point D2: packages registry.rs uses TOML; storage rule says data lives in the database, TOML only for import and export or external configuration
+- [ ] 21.12. Release 0.0.23 branch prepared with registry pins; CHANGELOG corrected; app crate excluded and not built (started)
+- [ ] 21.12. Release caller pin must contain the newer release tool · The release caller pin must contain tool revision 71c61319; two older pins do not; the catalog generator refuses an entry whose signature lacks the purpose
+- [ ] 21.12. Release note for install job · One line in the 0.3.0 notes: closing the window does not stop a running install
+- [ ] 21.12. Requirement precheck before dnf install · A precheck of package requirements (rpm requires query) before installing is open
+- [ ] 21.12. Residual risk: a link pointing to another signed artifact · Closed when the signature binds name, version and target, as in TUF targets metadata
+- [ ] 21.12. roxmltree 0.20 and 0.21 still used in fs-packages-catalog, fs-starter and fs-blueprint · I-2c partly done
+- [ ] 21.12. Rule for the order of enabled sources is not verified · the claim "first enabled source in list order" was not found by line; the repository handler must read the real rule before it assumes it
+- [ ] 21.12. S-2: TUF in the shipped fs-packages is inactive (not verified) · Security finding of the program cuts (07.12); verify before relying on it.
+- [ ] 21.12. Services bundle (catalog and packages services) · code reviewed YES, but not on main until registry 0.6.1 is published and each module gets one pin-only commit; card C-PKG-2
+- [ ] 21.12. Signature gate of the packages program · core takes the signature outcome, policy and verifier from the signature library; keeps only one constructor for verified packages; cli, server and tests switch; the old PGP crate is deleted
+- [ ] 21.12. Store branches to compare before dropping · the store rename-wave branch and the old-reader branch need a comparison with main before being marked obsolete
+- [ ] 21.12. Store client without the password tool · The command-line client of the store becomes a client of the store module, and the password tool call is removed
+- [ ] 21.12. Store server review cards (stage 2a) · Review points: the page call ignores limit and cursor; the fake system is public without a feature gate; cancel of the fake system overwrites the role; a race when two cancels run; job list unlimited; "person" equals any process of the same OS user (clarify before stage 3); the wiring in the program has no test; engine tests after the pin change; the eight store keys listed as planned in the capability schema; the enabled flag as bool; design line for the guard decorator; the no-system type goes with stage 3
+- [ ] 21.12. Store storage as AS2 and settings file · Replace the sources and updates files with the settings module and remove the installed-packages file for system packages; store writes in AS2 with the object library and settings
+- [ ] 21.12. Tag of packages before the job, decision · Packages 0.2.0 may be tagged before the install job; the tasks program waits for the job; the first real run uses the people program 0.0.19 after the catalog update (decision needed)
+- [ ] 21.12. update: module and library split · Update placed in fs-packages breaks the rule of one responsibility per repo; split into module fs-module-package and library fs-lib-system-packages (packagekit-zbus 0.2.0); migration guard, snapshot, cards K-D1 to K-D9 with security cards K-D2, K-D3, K-D5, K-D7
+- [ ] 21.12. Windows check for the packages program is off by decision · reason comment and card are still to be written (decision needed)
+- [ ] 21.12. Windows update checks the MSI first · verify the MSI against catalog and TUF plus the property table before msiexec; AllowDowngrades (package_msi.rs:152) only for the previous version; question 39 open
